@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai Mosavat</title>
+<meta name="description" content="Kai Mosavat, a math and computer science student in Berkeley, California. Writing a paper on bet sizing in poker. Competitive freeride skier and tutor.">
+<meta name="author" content="Kai Mosavat">
+<meta name="theme-color" content="#0a0a0e">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kai Mosavat">
+<meta property="og:description" content="Math and computer science student in Berkeley. Writing a paper on bet sizing in poker.">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23ff6b81' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:       #0a0a0e;
+    --bg-2:     #10101a;
+    --ink:      #f3f1f6;
+    --ink-soft: #c8c3d2;
+    --muted:    #938ea1;
+    --rule:     #242533;
+    --accent:   #ff6b81;
+    --accent-2: #ff9a76;
+
+    --serif: "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+    --mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --shell: 51rem;
+    --pad: clamp(1.4rem, 5vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%; background: var(--bg);
+    scroll-padding-top: var(--mast, 3.9rem);
+  }
+  /* Scroll resistance. The snap points live here; the snap TYPE is toggled in
+     JS, because `proximity` is too weak to feel (the browser only snaps within
+     a small threshold, so any real scroll escapes it) and a blanket `mandatory`
+     would fight the reader in the long sections further down. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .top, #intro { scroll-snap-align: start; }
+    .top { scroll-snap-stop: always; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.075rem;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  p { margin: 0 0 1.05em; }
+  p:last-child { margin-bottom: 0; }
+  a { color: inherit; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  em { font-style: italic; }
+  ::selection { background: rgba(255,107,129,.26); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Paper grain over everything: one repeating 200px tile of fractal noise.
+     The feColorMatrix drives turbulence into the ALPHA channel and pins RGB to a
+     warm white, so the tile is transparent with warm speckles. That matters on a
+     near-black page: an overlay/soft-light blend would compress the variance
+     against the dark base and vanish, whereas warm speckles at low alpha give
+     the surface actual tooth. */
+  body::after {
+    content: "";
+    position: fixed; inset: 0; z-index: 60;
+    pointer-events: none;
+    opacity: .14;
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 1 0 0 0 0 0.98 0 0 0 0 1 1 0 0 0 -0.42'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  @media print { body::after { display: none; } }
+
+  .shell { max-width: var(--shell); margin: 0 auto; padding: 0 var(--pad); }
+
+  .skip {
+    position: absolute; left: -9999px;
+    background: var(--accent); color: #16070b; padding: .6rem 1rem; z-index: 40;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  /* The name is the page h1, sitting small in the top-left corner and staying
+     there as you scroll. The front page below is left to the net alone. */
+  /* Full-bleed, not the centred shell: the name has to sit in the actual corner
+     of the window, not indented to the reading column. */
+  .masthead__in {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    padding: .7rem var(--pad);
+  }
+  .wordmark {
+    margin: 0; margin-right: auto;
+    font-size: 1.02rem; font-weight: 600; letter-spacing: -0.005em;
+    white-space: nowrap; text-decoration: none;
+  }
+  .wordmark:hover { color: var(--accent); }
+  .masthead nav { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+  .masthead nav a {
+    color: var(--muted); text-decoration: none; font-size: .95rem;
+  }
+  .masthead nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .masthead__in { flex-wrap: wrap; gap: .25rem 1.1rem; }
+    .wordmark { flex: 1 0 100%; margin-right: 0; }
+    .masthead nav {
+      flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: .15rem;
+    }
+    .masthead nav::-webkit-scrollbar { display: none; }
+    .masthead nav a { white-space: nowrap; }
+  }
+
+  /* ---------- opening: the net is the front page ----------
+     Full viewport. The net owns the upper two thirds and the name sits under
+     it, so nothing is ever read through the mesh. */
+  .top {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    /* Subtract the masthead so the whole front page lands in the first screen,
+       scroll cue included. --mast is measured in JS, because the masthead's
+       height changes with the breakpoint and once the webfont swaps in; the
+       fallback here is only for the moment before that runs. */
+    min-height: calc(100vh - var(--mast, 3.9rem));
+    display: flex; flex-direction: column;
+  }
+  @supports (min-height: 100svh) { .top { min-height: calc(100svh - var(--mast, 3.9rem)); } }
+
+  /* The canvas is interactive but sits at z-0, under the caption at z-2, so the
+     text above it still takes its own clicks and stays selectable.
+     touch-action: pan-y leaves vertical scrolling to the browser on a phone and
+     keeps horizontal drags for turning the net. */
+  #tree {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; z-index: 0;
+    cursor: grab; touch-action: pan-y;
+  }
+  #tree.dragging { cursor: grabbing; }
+  /* Only a soft floor under the caption. The mesh is otherwise unobstructed. */
+  .top__veil {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      /* pocket behind the name in the corner */
+      radial-gradient(60% 38% at 0% 0%, var(--bg) 26%, rgba(10,10,14,.92) 52%,
+                      rgba(10,10,14,.34) 74%, transparent 90%),
+      /* floor under the caption */
+      linear-gradient(to bottom, rgba(10,10,14,.4) 0%, transparent 14%,
+                      transparent 68%, rgba(10,10,14,.72) 84%, rgba(10,10,14,.94) 100%);
+  }
+  /* Name block in the top-left of the front page. Full-bleed like the masthead
+     so it sits in the corner rather than indented to the reading column. */
+  .top__head {
+    position: relative; z-index: 2; width: 100%;
+    padding: clamp(1.4rem, 3.6vh, 2.4rem) var(--pad) 0;
+  }
+  .top__head h1 {
+    margin: 0 0 .3rem;
+    font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.9rem);
+    line-height: 1.02; letter-spacing: -0.018em;
+  }
+  .top__title {
+    margin: 0;
+    font-family: var(--mono); font-size: clamp(.72rem, 1vw, .8rem);
+    letter-spacing: .01em; color: var(--muted);
+  }
+
+  /* Also full-bleed, so the caption lines up under the name in the corner
+     rather than with the reading column further in. */
+  .top__in {
+    position: relative; z-index: 2;
+    width: 100%;
+    margin-top: auto;                     /* caption sits on the floor */
+    padding: 0 var(--pad) clamp(1.5rem, 3.5vh, 2.25rem);
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 1.5rem 2rem; flex-wrap: wrap;
+  }
+  .net-caption { max-width: 30em; }
+  .net-note {
+    font-size: clamp(.95rem, 1.4vw, 1.08rem);
+    color: var(--ink-soft); margin: 0;
+  }
+  .net-topic {
+    margin: .45rem 0 0;
+    font-family: var(--mono); font-size: .74rem; letter-spacing: .02em;
+  }
+  .net-note::before {
+    content: ""; display: inline-block;
+    width: .44rem; height: .44rem; border-radius: 50%;
+    background: var(--accent); margin-right: .6rem; vertical-align: .12em;
+  }
+
+  .scroll-cue {
+    display: flex; align-items: center; gap: .7rem; flex: none;
+    font-family: var(--mono); font-size: .68rem;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  .scroll-cue i { display: block; width: 2.5rem; height: 1px; background: var(--rule); }
+  .scroll-cue:hover { color: var(--accent); }
+  .scroll-cue:hover i { background: var(--accent); }
+
+  /* ---------- intro block, straight after the front page ---------- */
+  #intro .standfirst {
+    font-size: clamp(1.35rem, 2.5vw, 1.72rem);
+    line-height: 1.42; color: var(--ink);
+    max-width: 26em; margin: 0 0 1.5rem;
+  }
+  .whereabouts {
+    font-family: var(--mono); font-size: .82rem; line-height: 2;
+    color: var(--muted); margin: 1.8rem 0 0;
+  }
+  .whereabouts a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .whereabouts a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .whereabouts span { color: var(--rule); margin: 0 .55rem; }
+
+  /* ---------- sections ---------- */
+  /* No scroll-margin-top here: `scroll-padding-top: var(--mast)` on <html>
+     already clears the sticky masthead, and stacking the two pushed the snap
+     position 56px short, leaving a sliver of the front page on screen. The
+     section's own top padding gives the heading its breathing room. */
+  section { padding: clamp(2.75rem, 6vw, 4.25rem) 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  h2 {
+    font-weight: 600; font-size: 1.32rem; letter-spacing: .002em;
+    margin: 0 0 1.6rem;
+  }
+  h2 .marker { color: var(--accent); font-weight: 400; }
+
+  .prose { max-width: 36em; }
+  .prose p { color: var(--ink-soft); }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- CV-style entries: date hangs in the left margin ---------- */
+  .items { display: grid; gap: 2.1rem; }
+  .item { display: grid; grid-template-columns: 8.25rem 1fr; gap: 0 2rem; }
+  .item__when {
+    font-family: var(--mono); font-size: .78rem; line-height: 1.55;
+    color: var(--muted); padding-top: .42rem;
+  }
+  .item__body { max-width: 36em; }
+  .item h3 {
+    font-weight: 600; font-size: 1.08rem; margin: 0 0 .12rem; line-height: 1.4;
+  }
+  .item__body p { color: var(--ink-soft); font-size: 1.02rem; }
+  /* after .item__body p, which is more specific than .item__sub alone */
+  .item__body .item__sub { color: var(--accent); font-style: italic; font-size: .98rem; margin: 0 0 .5rem; }
+  .item__body .item__note { color: var(--muted); font-size: .95rem; }
+
+  /* Transcript-style rows: subject on the left, mark on the right. Reads like a
+     score report rather than a grid of pills. */
+  .marks { margin: 0 0 .9rem; max-width: 34em; border-top: 1px solid var(--rule); }
+  .marks > div {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .marks dt { color: var(--ink-soft); font-size: .97rem; }
+  .marks dd {
+    margin: 0; flex: none;
+    font-family: var(--mono); font-size: .84rem; font-weight: 500;
+    color: var(--accent);
+  }
+  .marks dd.marks__wip { color: var(--muted); font-weight: 400; }
+
+  @media (max-width: 680px) {
+    .item { grid-template-columns: 1fr; gap: .3rem; }
+    .item__when { padding-top: 0; order: -1; }
+  }
+
+  /* ---------- contact ---------- */
+  .contact-list { display: grid; gap: .55rem; max-width: 36em; }
+  .contact-list div { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .contact-list dt { color: var(--muted); min-width: 5.5rem; font-size: .98rem; }
+  .contact-list dd { margin: 0; }
+  .contact-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .contact-list a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.6rem 0 2.4rem;
+    color: var(--muted); font-size: .88rem;
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    :root { --bg:#fff; --bg-2:#fff; --ink:#000; --ink-soft:#1a1a1a; --muted:#555; --rule:#bbb; --accent:#000; }
+    .masthead, #tree, .top__veil, .touch, .skip { display: none !important; }
+    .top__in { padding-top: 0; }
+    section { padding: .9rem 0; break-inside: avoid; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <a class="wordmark" href="#top">Kai Mosavat</a>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#school">school</a>
+      <a href="#skiing">skiing</a>
+      <a href="#elsewhere">elsewhere</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="top" id="top">
+    <canvas id="tree" aria-hidden="true"></canvas>
+    <div class="top__veil"></div>
+
+    <div class="top__head">
+      <h1>Kai Mosavat</h1>
+      <p class="top__title">Berkeley High School + Stanford Summer Session student</p>
+    </div>
+
+    <div class="top__in">
+      <div class="net-caption">
+        <p class="net-note">
+          Every node is an idea I've been learning. Hover one to read it, click it to
+          light up the rest of its subject, drag to turn the net, scroll to zoom.
+        </p>
+        <p class="net-topic" id="net-topic" aria-live="polite" hidden></p>
+      </div>
+      <a class="scroll-cue" href="#intro">
+        <span>Scroll</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <section id="intro">
+    <div class="shell">
+      <p class="standfirst">
+        Eighteen, from Berkeley, and incapable of leaving a question alone, which is how I
+        ended up retracting my own result.
+      </p>
+      <div class="prose">
+        <p>
+          I've spent the last year on whether a poker solver's strategy can be compressed
+          into an equation a person can read. I'm on version 0.3 of the paper, and most of
+          what I've learned so far came from the part where I was wrong: my first draft
+          reported a result that turned out to be an artifact of my own experiment design,
+          and finding that took over the project.
+        </p>
+        <p>
+          School has run on the same pattern. Eight APs, six of them in a single year, taken
+          while I was training twenty-one hours a week through the ski season. When Berkeley
+          High didn't offer what I wanted next I went and found it somewhere else, which is
+          how I ended up enrolled at four institutions at once and, this summer, sitting in
+          CS106B and STATS117 at Stanford.
+        </p>
+        <p>
+          Outside that I tutor physics and chemistry, and spend most Saturdays framing tiny
+          homes in Richmond.
+        </p>
+      </div>
+      <p class="whereabouts">
+        Berkeley, California
+        <span>/</span>
+        <a href="mailto:kaimos09@stanford.edu">kaimos09@stanford.edu</a>
+        <span>/</span>
+        <a href="https://www.linkedin.com/in/kai-mosavat-3027873a7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="shell">
+      <h2>About</h2>
+      <div class="prose">
+        <p>
+          The thing I can't stop thinking about is how much accumulated human knowledge
+          sits inside ordinary objects. Take a traffic light. The hardware inside it is the
+          settled end of a long argument about timing and about what should happen when a
+          bulb dies, and nobody has ever stood on a corner admiring it, because we only
+          stop for traffic. We turned rocks into skyscrapers and sand into artificial
+          intelligence, and almost every person who worked out a step in between is
+          anonymous now.
+        </p>
+        <p>
+          So I take systems apart to find out why they work, then build something new out
+          of the answer. Math and computer science are where that habit pays off fastest,
+          because neither one can be talked into anything. A claim is true or it isn't, and
+          you settle it with a proof or with code that runs. The part I like most comes
+          earlier, when I've read the same page of a textbook four times and the terms in a
+          formula are still sitting there refusing to connect.
+        </p>
+        <p>
+          Then on the fifth read they connect, and the whole thing goes quiet and obvious.
+          I've been chasing that since I was eight, when I spent my allowance on neodymium
+          magnets and an acrylic rod and got a perpetual motion machine running for a few
+          seconds before it slowed and stopped exactly the way physics said it would.
+          Working out why it had to stop was worth more to me than the machine. I still say
+          that nothing is impossible, some things are just really hard to do.
+        </p>
+        <p>
+          I'm most useful in rooms where I'm the least experienced person there. Youngest
+          sibling, youngest cousin, so I got used early to keeping up with people who were
+          better than me, and now I go looking for that on purpose, on the mountain and in
+          a problem set. Skill comes quicker when you're surrounded by it. Whole afternoons
+          vanish when I'm building something, which I'm aware is a slightly ridiculous
+          thing to say about probability theory.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="shell">
+      <h2>Work</h2>
+      <div class="items">
+
+        <article class="item">
+          <p class="item__when">Nov 2025 —<br>present</p>
+          <div class="item__body">
+            <h3>Can a poker solver be written down as an equation?</h3>
+            <p class="item__sub">Independent research, in progress &middot; paper at v0.3</p>
+            <p>
+              A solver for imperfect-information poker stores its strategy as a table with
+              something like a trillion entries. I wanted to know whether any of that is
+              compressible: whether the strategy a solver converges on can be written as a
+              formula a person can read. You can only check that where the right answer is
+              already known, so I work on toy games that have analytic solutions. A
+              one-street polarized spot first, then Kuhn poker. I solve them with
+              counterfactual regret minimization and point symbolic regression at the output
+              to see whether it finds the closed form back.
+            </p>
+            <p>
+              My first draft reported that symbolic regression collapses as soon as you hand
+              it one irrelevant input. It doesn't, and finding out why took over the project.
+              I had generalized the game by promoting a constant to a free parameter, and
+              across about a quarter of the range I was sweeping, the equilibrium formula I
+              was scoring against returns probabilities greater than one. It isn't the
+              equilibrium there at all. The solver had been right and my labels were wrong.
+              Deleting those points, with nothing else touched, moved exact recovery from 0
+              to 15 out of 15 seeds and the spurious variable from every expression to none.
+              Version 0.3 retracts the original claim.
+            </p>
+            <p>
+              What I find worth the year is how convincing the wrong version was: no
+              recovery, the irrelevant variable everywhere, and no improvement from more
+              solver compute, all of which read like a broken search rather than a broken
+              experiment. I believed it for two weeks. The paper is now mostly about that
+              class of mistake, and gives three ways an experiment like this fails for
+              reasons no better search would fix, with a cheap check for each.
+            </p>
+            <p>
+              <strong>The bet-sizing equation itself is not done.</strong> That target is the
+              genuinely three-variable one, and neither engine I've tried recovers it: zero
+              of fifteen seeds with gplearn, one of fifteen with PySR. Two toy games in, real
+              hold'em is a long way off. A Stanford CS graduate has been reviewing the code
+              with me, and I taught myself the probability theory somewhere in the middle.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">ongoing</p>
+          <div class="item__body">
+            <h3>Mechatronics and physical builds</h3>
+            <p>
+              Give me a problem where the physics and the software disagree and I'll lose
+              the afternoon to it. Strong or light, quick or reliable: something always has
+              to give, and finding out what is the fun part. Most of what I call creativity
+              is just dragging a solution over from a problem it was never built for, like
+              the triangular truss under a bridge, or the routing algorithm that makes a maps
+              app feel instant to people who have never wondered how it does that.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">earlier</p>
+          <div class="item__body">
+            <h3>A Minecraft server, and videos about it</h3>
+            <p>
+              I ran a Minecraft server as a kid, popular enough that people noticed when it
+              went down, and I made videos about it. Keeping the thing online was the easy
+              half; everyone on it wanted something different out of the same world. I have
+              no idea whether the videos still exist, and I hope not.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="school">
+    <div class="shell">
+      <h2>School</h2>
+      <div class="prose" style="margin-bottom:2.1rem;">
+        <p>
+          As a freshman I didn't place into the selective advanced math track, and I had no
+          outside help to appeal it. Waiting a year for permission to study something I
+          already wanted seemed like a bad trade, so I enrolled at Berkeley City College and
+          went and took the math myself. Four institutions later, I'm several years past
+          where that test filed me.
+        </p>
+      </div>
+      <div class="items">
+
+        <article class="item">
+          <p class="item__when">Aug 2023 —<br>2027</p>
+          <div class="item__body">
+            <h3>Berkeley High School</h3>
+            <p class="item__sub">Berkeley, California</p>
+            <p>
+              Class of 2027. Junior year I swapped out a math course that wasn't going
+              anywhere for AP Physics 1 and turned up as the only junior in a room of
+              seniors. I finished with the highest raw score on the final across every
+              period, which I have not entirely stopped mentioning.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">Jun — Aug<br>2026</p>
+          <div class="item__body">
+            <h3>Stanford University</h3>
+            <p class="item__sub">Summer Session</p>
+            <p>
+              Summer Session 2026: CS106B (Programming Abstractions) and STATS117
+              (Probability Theory). The train runs forty-five miles each way, and I have
+              never gotten so much reading done.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">2024 — 2025</p>
+          <div class="item__body">
+            <h3>Berkeley City College</h3>
+            <p class="item__sub">Concurrent enrollment</p>
+            <p>
+              Precalculus first, where I got an A+ in the subject the placement test said I
+              wasn't ready for. Then Calculus I compressed into eight weeks, an A, and I'd
+              honestly do the eight weeks again.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">Aug 2025 —<br>Jun 2026</p>
+          <div class="item__body">
+            <h3>UC Scout</h3>
+            <p class="item__sub">University of California, online</p>
+            <p>
+              AP Calculus BC in my junior year through the University of California's online
+              school, since my own school normally opens that course only to seniors with
+              three years of advanced math behind them. An A both semesters.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">AP exams</p>
+          <div class="item__body">
+            <dl class="marks">
+              <div><dt>Calculus BC</dt><dd>5</dd></div>
+              <div><dt>Physics 1</dt><dd>5</dd></div>
+              <div><dt>Chemistry</dt><dd>5</dd></div>
+              <div><dt>Biology</dt><dd>5</dd></div>
+              <div><dt>Computer Science A</dt><dd>5</dd></div>
+              <div><dt>Computer Science Principles</dt><dd>4</dd></div>
+              <div><dt>United States History</dt><dd>5</dd></div>
+              <div><dt>English Language and Composition</dt><dd>4</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">college<br>courses</p>
+          <div class="item__body">
+            <dl class="marks">
+              <div><dt>Programming Abstractions (CS106B), Stanford</dt><dd class="marks__wip">in progress</dd></div>
+              <div><dt>STATS117 Probability Theory, Stanford</dt><dd class="marks__wip">in progress</dd></div>
+              <div><dt>AP Calculus BC, UC Scout</dt><dd>A</dd></div>
+              <div><dt>Calculus I, Berkeley City College</dt><dd>A</dd></div>
+              <div><dt>Precalculus, Berkeley City College</dt><dd>A+</dd></div>
+              <div><dt>Intro to Computer Programming, Berkeley City College</dt><dd class="marks__wip">&mdash;</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">tools</p>
+          <div class="item__body">
+            <p class="item__note">
+              I work in Python, C++ and Java. Most of my hours have gone into probability,
+              algorithms and symbolic regression, plus writing simulations to find out
+              whether the thing I'm convinced of is actually true.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skiing">
+    <div class="shell">
+      <h2>Skiing</h2>
+      <div class="prose">
+        <p>
+          I'd never been on skis before 2023. My mom signed us both up for lessons, she
+          stopped going after a while, and I didn't. By the end of that first season I was
+          dropping cliffs and skiing double blacks. Three years on I ski for the
+          <strong>Palisades Freeride Team</strong> on the IFSA U19 circuit, ranked 340th in
+          the Americas, twenty-one hours a week and twenty-five weeks a year.
+        </p>
+        <p>
+          The competitive team didn't take me the first time I tried out. I went back the
+          next season and made it, which dropped me straight to the bottom again, this time
+          of one of the strongest programs in North America: the worst of the best, training
+          next to Freeride World Tour athletes. There was a stretch when teammates weren't
+          kind about the cork 7s I couldn't land. That stung more than I let on, and it
+          never once made me wonder whether I belonged there.
+        </p>
+        <p>
+          Skiing is also where physics stopped being homework. Reading a line down an
+          unfamiliar face is risk analysis on a clock: what the snowpack has been doing all
+          week, and how the height of a drop compares against however much of the landing
+          you can actually see from the top. I like going fast and I like jumping off
+          things, and it's much better when there's a real calculation underneath. Freeride
+          makes its Olympic debut in 2030, and this program already sends athletes to the
+          Games. I plan to be there.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="elsewhere">
+    <div class="shell">
+      <h2>Elsewhere</h2>
+      <div class="items">
+
+        <article class="item">
+          <p class="item__when">Nov 2025 —<br>present</p>
+          <div class="item__body">
+            <h3>Physics and chemistry tutor</h3>
+            <p class="item__sub">Independent, Berkeley</p>
+            <p>
+              I started tutoring physics and AP Chemistry as a side job, and it turned into
+              the thing I'd happily keep doing for free, which I did not see coming.
+              Explaining something badly is the quickest way to find the hole in your own
+              understanding, and I've patched a lot of holes in front of an audience. The
+              harder part is that no two students walk up to a problem from the same side,
+              so I keep having to find theirs.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">Sep 2025 —<br>present</p>
+          <div class="item__body">
+            <h3>Housing Hands</h3>
+            <p class="item__sub">Builder and volunteer, Berkeley High School</p>
+            <p>
+              Eight hours a week with Housing Hands, framing and painting tiny homes in
+              Richmond for people who don't have anywhere to live. I run the fundraising
+              side too; the bake sales clear three hundred dollars or so a month and every
+              cent of it turns into materials. Most of what I do is abstract, so a Saturday
+              that ends with a wall standing where there wasn't one is a good change of pace.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">Aug 2025 —<br>present</p>
+          <div class="item__body">
+            <h3>Bikepacking club</h3>
+            <p class="item__sub">Co-leader, Berkeley High School</p>
+            <p>
+              I co-lead the bikepacking club, which mostly means planning the monthly
+              weekend trips and talking first-timers through the part where they're sure
+              they can't do it. The founding seniors are graduating, so a few of us are
+              taking it over. It was an unusually welcoming group to walk into, and I'd like
+              to keep it that way.
+            </p>
+          </div>
+        </article>
+
+        <article class="item">
+          <p class="item__when">2023</p>
+          <div class="item__body">
+            <h3>Sailing club</h3>
+            <p class="item__sub">Berkeley High School</p>
+            <p>
+              My grandfather and I restored a small sailboat together, which is how this
+              started. In the school club I rigged and launched single-handed, navigated, and
+              raced regattas, and somewhere in there I realized wind force and drag were
+              things I could put numbers on and use to go faster.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="shell">
+      <h2>Contact</h2>
+      <div class="prose" style="margin-bottom:1.6rem;">
+        <p>
+          I'm looking for research, internships and collaborators in computer science, math
+          and applied probability, and I'll happily take on more than I'm strictly qualified
+          for. I'm glad to just talk as well, particularly if you think I've got something
+          wrong. If you know more than I do about any of this, that's exactly the
+          conversation I want to be in.
+        </p>
+      </div>
+      <dl class="contact-list">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:kaimos09@stanford.edu">kaimos09@stanford.edu</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/kai-mosavat-3027873a7/" target="_blank" rel="noopener noreferrer">kai-mosavat</a></dd>
+        </div>
+        <!-- EDIT: uncomment when you have a GitHub worth linking
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/YOURUSERNAME">YOURUSERNAME</a></dd>
+        </div>
+        -->
+        <div>
+          <dt>Where</dt>
+          <dd>Berkeley, California</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="shell">Kai Mosavat, <span id="yr">2026</span>. Berkeley.</div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Make the front page hold. Snapping is mandatory only while the net is mostly
+   on screen, so a small scroll is pulled back to it and a decisive one releases
+   into the page. Past that it switches off entirely, so the long sections below
+   scroll freely and nobody gets stuck. */
+(function () {
+  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var front = document.getElementById('top');
+  if (!front) return;
+  var de = document.documentElement;
+  /* Set it up front rather than waiting on the observer's first callback,
+     otherwise the page loads with no resistance at all. */
+  de.style.scrollSnapType = 'y mandatory';
+  new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      de.style.scrollSnapType = entries[i].isIntersecting ? 'y mandatory' : 'none';
+    }
+    /* Low threshold on purpose: switching snapping off while a snap is still in
+       flight aborts it and strands the reader part-way. Staying on until the
+       front page is nearly gone lets the release land cleanly on #intro. */
+  }, { threshold: 0.05 }).observe(front);
+})();
+
+/* Publish the masthead's real height so the front page can size itself to
+   exactly one screen. Re-measured on resize and after the fonts settle. */
+(function () {
+  var mast = document.querySelector('.masthead');
+  if (!mast) return;
+  function sync() {
+    document.documentElement.style.setProperty(
+      '--mast', Math.round(mast.getBoundingClientRect().height) + 'px');
+  }
+  sync();
+  window.addEventListener('resize', sync, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(mast);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+})();
+
+/* ---------------------------------------------------------------
+   The net in the header.
+
+   A volumetric cloud of nodes with a gaussian falloff, so it is dense
+   in the middle and thins out to a handful of stragglers on long
+   tethers. Each node links to its nearest neighbours, which is what
+   produces the criss-crossing web rather than a hollow shell. Every
+   few seconds a pulse fires from a random node and spreads outward
+   breadth-first while the rest dims. Filaments bow slightly so the
+   mesh reads as drawn rather than plotted. Thirty-two nodes are
+   labeled; hovering one names it. Plain canvas 2D, no libraries.
+   --------------------------------------------------------------- */
+(function () {
+  var canvas = document.getElementById('tree');
+  var top = document.getElementById('top');
+  if (!canvas || !canvas.getContext || !top) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Every node carries one idea and belongs to one topic. The topic drives the
+     node's colour, and clicking a node lights up everything else in the same
+     topic. Keep the pool at or above the node count so no idea repeats. */
+  var TOPICS = [
+    { name: 'probability & statistics', rgb: [255, 96, 141], ideas: [
+      'sample space','event','conditional probability',"Bayes' rule",'independence',
+      'law of total probability','random variable','PMF','PDF','CDF','expectation',
+      'linearity of expectation','variance','covariance','correlation',
+      'moment generating function','indicator variable','Bernoulli trial',
+      'binomial distribution','geometric distribution','Poisson distribution',
+      'uniform distribution','exponential distribution','memorylessness',
+      'normal distribution','joint distribution','marginal distribution',
+      'conditional expectation','law of large numbers','central limit theorem',
+      "Chebyshev's inequality","Markov's inequality","Jensen's inequality",'tail bound',
+      'order statistics','tower property','variance decomposition','Markov chain',
+      'stationary distribution','random walk'] },
+
+    { name: 'statistics in practice', rgb: [255, 128, 122], ideas: [
+      'Monte Carlo estimate','importance sampling','rejection sampling',
+      'bootstrap resampling','confidence interval','hypothesis test','p-value',
+      'Fisher exact test','type I error','statistical power','permutation test',
+      'sampling noise','estimator bias','consistency','maximum likelihood',
+      'least squares','residual','standard error','effect size','seed variance',
+      'multiple comparisons','regression to the mean','outlier','heavy tail',
+      'sample size'] },
+
+    { name: 'calculus', rgb: [255, 160, 104], ideas: [
+      'limit','continuity','derivative','chain rule','product rule',
+      'implicit differentiation','related rates','mean value theorem','critical point',
+      'concavity','inflection point',"L'Hôpital's rule",'Riemann sum','definite integral',
+      'fundamental theorem of calculus','u-substitution','integration by parts',
+      'partial fractions','improper integral','arc length','solid of revolution',
+      'separable differential equation','slope field',"Euler's method",'logistic growth',
+      'geometric series','ratio test','power series','Taylor series',
+      'radius of convergence'] },
+
+    { name: 'algebra & proof', rgb: [255, 194, 104], ideas: [
+      'polynomial roots','rational function','asymptote','logarithm','exponential growth',
+      'complex number','unit circle','trigonometric identity','parametric equations',
+      'polar coordinates','vector','dot product','cross product','matrix','determinant',
+      'system of equations','linear independence','proof by induction',
+      'proof by contradiction','contrapositive','counterexample','invariant',
+      'symmetry argument','pigeonhole principle','combination','permutation',
+      'binomial coefficient','recurrence relation'] },
+
+    { name: 'algorithms', rgb: [250, 226, 150], ideas: [
+      'big-O notation','time complexity','space complexity','binary search','merge sort',
+      'quicksort','partition step','insertion sort','heap','priority queue',
+      'binary search tree','tree traversal','breadth-first search','depth-first search',
+      'graph','adjacency list','shortest path',"Dijkstra's algorithm",'connected component',
+      'union-find','cycle detection','topological sort','dynamic programming','memoization',
+      'greedy algorithm','divide and conquer','recursive backtracking','base case',
+      'call stack','hash map'] },
+
+    { name: 'programming', rgb: [240, 92, 176], ideas: [
+      'pointer','reference','dynamic memory','memory leak','stack allocation','class',
+      'object','constructor','destructor','encapsulation','inheritance','polymorphism',
+      'abstract class','template','iterator','operator overloading','const correctness',
+      'pass by reference','unit test','debugger','off-by-one error','edge case',
+      'refactoring','git branch','code review','profiling','compiler','floating point',
+      'integer overflow','exception handling'] },
+
+    { name: 'game theory', rgb: [255, 88, 132], ideas: [
+      'Nash equilibrium','zero-sum game','imperfect information','information set',
+      'extensive form','normal form','mixed strategy','pure strategy','best response',
+      'exploitability','dominated strategy','minimax','equilibrium multiplicity','subgame',
+      'game tree','chance node','payoff matrix','indifference condition',
+      'minimum defense frequency','pot odds','bluff frequency','value bet',
+      'polarized range','bluffcatcher','expected value','fold equity','bet sizing',
+      'Kelly criterion','bankroll','showdown'] },
+
+    { name: 'the poker paper', rgb: [255, 120, 190], ideas: [
+      'counterfactual regret minimization','regret matching','CFR+','average strategy',
+      'chance sampling','full-tree traversal','Kuhn poker','analytic Nash solution',
+      'symbolic regression','genetic programming','gplearn','PySR','expression tree',
+      'Pareto front','parsimony coefficient','exact symbolic recovery',
+      'functional equivalence','closed-form policy','policy distillation','interpretability',
+      'ground-truth validity','feasibility region','boundary equilibrium',
+      'interior equilibrium','spurious input','permutation importance','partial dependence',
+      'identifiability margin','overfit gap','retraction'] },
+
+    { name: 'physics', rgb: [198, 132, 255], ideas: [
+      'kinematics','projectile motion','free body diagram',"Newton's second law",'friction',
+      'normal force','tension','inclined plane','work','kinetic energy','potential energy',
+      'conservation of energy','power','momentum','impulse','elastic collision',
+      'centre of mass','torque','rotational inertia','angular momentum','centripetal force',
+      'simple harmonic motion','pendulum',"Hooke's law",'wave','resonance','gravitation',
+      'terminal velocity','static equilibrium','entropy'] },
+
+    { name: 'chemistry', rgb: [150, 152, 255], ideas: [
+      'atomic structure','electron configuration','periodic trends','ionization energy',
+      'electronegativity','ionic bond','covalent bond','Lewis structure','VSEPR',
+      'molecular geometry','polarity','intermolecular forces','hydrogen bonding',
+      'stoichiometry','limiting reagent','molarity','ideal gas law','partial pressure',
+      'phase diagram','enthalpy',"Hess's law",'Gibbs free energy','reaction rate','rate law',
+      'activation energy','catalyst','equilibrium constant',"Le Châtelier's principle",'pH',
+      'titration'] },
+
+    { name: 'biology', rgb: [118, 214, 178], ideas: [
+      'cell membrane','osmosis','diffusion','active transport','enzyme kinetics','substrate',
+      'ATP','cellular respiration','glycolysis','Krebs cycle','electron transport chain',
+      'photosynthesis','Calvin cycle','mitosis','meiosis','DNA replication','transcription',
+      'translation','codon','mutation','Mendelian genetics','Punnett square','allele',
+      'natural selection','phylogeny','ecosystem','homeostasis','gene expression'] },
+
+    { name: 'skiing', rgb: [150, 208, 255], ideas: [
+      'snowpack','avalanche risk','slope angle','terrain reading','line choice','cliff drop',
+      'landing zone','takeoff','air awareness','cork 7','edge control','carving','moguls',
+      'powder','wind loading','cornice','weight transfer','fall line','impact force',
+      'snow density','spatial awareness','risk assessment','commitment','course inspection',
+      'IFSA scoring','training volume','recovery','being the worst on the team'] },
+
+    { name: 'sailing & the outdoors', rgb: [104, 186, 232], ideas: [
+      'rigging','mast','boom','hull','keel','sail trim','points of sail','tacking','jibing',
+      'apparent wind','true wind','hydrodynamic lift','drag','heeling','regatta start',
+      'wind shift','current','bikepacking route','gear weight','elevation gain','navigation',
+      'camp craft','layering','map reading','pacing'] },
+
+    { name: 'building things', rgb: [255, 148, 108], ideas: [
+      'framing','stud spacing','load path','truss','triangle bracing','shear force',
+      'tension member','compression member','square and level','measure twice','jig',
+      'fastener','wood grain','primer coat','tolerance','press fit','site safety','drywall',
+      'insulation','blueprint reading','tiny home','CAD','3D printing','microcontroller',
+      'servo','feedback control','gear ratio','neodymium magnet','flywheel','steam engine'] },
+
+    { name: 'teaching', rgb: [255, 200, 214], ideas: [
+      'explaining','misconception','worked example','scaffolding','spaced repetition',
+      'active recall','first principles','analogy','intuition','proof sketch','asking why',
+      'note taking','peer tutoring','patience','listening','giving feedback',
+      'knowing when to stop talking','the curse of knowledge','collective knowledge',
+      'learning by teaching'] }
+  ];
+
+  /* flatten to one idea per entry, carrying its topic */
+  var IDEAS = [];
+  for (var ti = 0; ti < TOPICS.length; ti++) {
+    for (var ii = 0; ii < TOPICS[ti].ideas.length; ii++) {
+      IDEAS.push({ idea: TOPICS[ti].ideas[ii], topic: ti });
+    }
+  }
+
+  /* A volumetric cloud, not a shell: points are scattered through the interior
+     with a gaussian falloff, so it's dense in the middle and thins out to a few
+     stragglers. Each one links to its nearest neighbours, which is what gives
+     the criss-crossing net rather than a tidy geodesic outline. */
+  var N = Math.min(window.innerWidth, window.innerHeight) < 620 ? 240 : 380;
+  var K = 3;                                  /* neighbours per node */
+  var SIGMA = { x: 0.50, y: 0.38, z: 0.46 };  /* wider than tall, like a real cloud */
+  var OUTLIERS = 14;
+
+  var nodes = [], edges = [], adj = [];
+
+  var seed = 20260726;                        /* fixed, so the shape never changes */
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function gauss() {                          /* Box-Muller */
+    var u = Math.max(1e-9, rnd()), v = rnd();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * v);
+  }
+
+  function addNode(x, y, z, weight) {
+    nodes.push({ x: x, y: y, z: z, w: weight, label: null,
+                 sx: 0, sy: 0, pers: 1, glow: 0, dim: 1, tint: rnd() });
+    adj.push([]);
+    return nodes.length - 1;
+  }
+
+  var i, j, k;
+  for (i = 0; i < N - OUTLIERS; i++) {
+    /* cube the uniform for the weight so most dots are small and a handful are big */
+    var t = rnd();
+    addNode(gauss() * SIGMA.x, gauss() * SIGMA.y, gauss() * SIGMA.z, 0.55 + t * t * t * 2.3);
+  }
+  /* a few far-flung nodes on long tethers, which the reference cloud has too */
+  for (i = 0; i < OUTLIERS; i++) {
+    var dir = { x: gauss(), y: gauss() * 0.75, z: gauss() };
+    var m = Math.sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) || 1;
+    var far = 1.15 + rnd() * 0.55;
+    addNode(dir.x / m * far * SIGMA.x * 2.4,
+            dir.y / m * far * SIGMA.y * 2.4,
+            dir.z / m * far * SIGMA.z * 2.4, 0.6 + rnd() * 0.7);
+  }
+
+  /* link each node to its K nearest neighbours */
+  var seen = {};
+  function link(a, b) {
+    if (a === b) return;
+    var lo2 = a < b ? a : b, hi2 = a < b ? b : a, key = lo2 + ':' + hi2;
+    if (seen[key]) return;
+    seen[key] = 1;
+    /* bow: a fixed per-edge curvature so every filament bends slightly, the way
+       an inked line does. Fixed at build time so it doesn't shimmer per frame. */
+    var e = { a: lo2, b: hi2, lit: 0, onFront: false, bow: rnd() - 0.5 };
+    edges.push(e); adj[lo2].push(e); adj[hi2].push(e);
+  }
+  var nbr = new Array(N);
+  for (i = 0; i < N; i++) {
+    for (j = 0; j < N; j++) {
+      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, dz = nodes[i].z - nodes[j].z;
+      nbr[j] = { j: j, d: dx * dx + dy * dy + dz * dz };
+    }
+    nbr.sort(function (p, q) { return p.d - q.d; });
+    for (k = 1; k <= K && k < N; k++) link(i, nbr[k].j);
+  }
+
+  /* A k-nearest-neighbour graph can come out in separate pieces, and a pulse
+     would then only ever light the piece it started in. Stitch them together by
+     joining each stray component to the main one at its closest point. */
+  var parent = new Array(N);
+  for (i = 0; i < N; i++) parent[i] = i;
+  function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+  function union(a, b) { var ra = find(a), rb = find(b); if (ra !== rb) parent[ra] = rb; }
+  for (i = 0; i < edges.length; i++) union(edges[i].a, edges[i].b);
+
+  var groups = {};
+  for (i = 0; i < N; i++) { var r0 = find(i); (groups[r0] || (groups[r0] = [])).push(i); }
+  var keys = Object.keys(groups);
+  if (keys.length > 1) {
+    var main = keys[0];
+    for (k = 1; k < keys.length; k++) if (groups[keys[k]].length > groups[main].length) main = keys[k];
+    for (k = 0; k < keys.length; k++) {
+      if (keys[k] === main) continue;
+      var best = null;
+      for (var a0 = 0; a0 < groups[keys[k]].length; a0++) {
+        for (var b0 = 0; b0 < groups[main].length; b0++) {
+          var na = nodes[groups[keys[k]][a0]], nb = nodes[groups[main][b0]];
+          var ex = na.x - nb.x, ey = na.y - nb.y, ez = na.z - nb.z;
+          var dd = ex * ex + ey * ey + ez * ez;
+          if (!best || dd < best.d) best = { d: dd, a: groups[keys[k]][a0], b: groups[main][b0] };
+        }
+      }
+      if (best) { link(best.a, best.b); union(best.a, best.b); groups[main] = groups[main].concat(groups[keys[k]]); }
+    }
+  }
+
+  /* Centre the cloud, then scale it by a PERCENTILE of the node radii rather
+     than the maximum. Scaling by the max lets the handful of far outliers set
+     the size, which squashes the dense core down to a fraction of the canvas
+     and is what made the net look small. Pinning the 90th percentile instead
+     lets the body of the cloud fill the frame; the outliers run past 1 and
+     clip at the edges, which is what the reference image does too. */
+  (function normalise() {
+    var q, n, sx = 0, sy = 0, sz = 0;
+    for (q = 0; q < N; q++) { n = nodes[q]; sx += n.x; sy += n.y; sz += n.z; }
+    sx /= N; sy /= N; sz /= N;
+
+    var radii = [];
+    for (q = 0; q < N; q++) {
+      n = nodes[q]; n.x -= sx; n.y -= sy; n.z -= sz;
+      radii.push(Math.sqrt(n.x * n.x + n.y * n.y + n.z * n.z));
+    }
+    radii.sort(function (a, b) { return a - b; });
+    var p90 = radii[Math.floor(radii.length * 0.90)] || 1;
+    var k = 0.80 / p90;
+    for (q = 0; q < N; q++) { nodes[q].x *= k; nodes[q].y *= k; nodes[q].z *= k; }
+  })();
+
+  /* Give every node an idea. Shuffled with the same seeded PRNG so the topics
+     are scattered through the cloud rather than sitting in contiguous blocks,
+     and so a smaller phone-sized net still samples every subject. */
+  var pool = [];
+  for (i = 0; i < IDEAS.length; i++) pool.push(i);
+  for (i = pool.length - 1; i > 0; i--) {
+    var swap = Math.floor(rnd() * (i + 1));
+    var hold = pool[i]; pool[i] = pool[swap]; pool[swap] = hold;
+  }
+  for (i = 0; i < N; i++) {
+    var pick_ = IDEAS[pool[i % pool.length]];
+    nodes[i].label = pick_.idea;
+    nodes[i].topic = pick_.topic;
+  }
+
+  var visited = {}, front = [], pulseAge = 0, nextPulse = 2.0, pulseOn = false;
+
+  function fireFrom(start) {
+    for (var i = 0; i < edges.length; i++) edges[i].onFront = false;
+    visited = {}; front = []; pulseAge = 0; pulseOn = true;
+    visited[start] = 1;
+    expand(start);
+  }
+  function expand(n) {
+    for (var q = 0; q < adj[n].length; q++) {
+      var e = adj[n][q];
+      var other = (e.a === n) ? e.b : e.a;
+      if (visited[other]) continue;
+      e.onFront = true;
+      front.push({ e: e, to: other });
+    }
+  }
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    var rect = top.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+
+  /* --- drag to turn, wheel to zoom, click a node to light up its topic --- */
+  var hover = -1, activeTopic = -1;
+  var dragging = false, lastX = 0, lastY = 0, lastMoveT = 0, travelled = 0;
+  var vYaw = 0, vPitch = 0;
+  var YAW_PER_PX = 0.0062, PITCH_PER_PX = 0.0050, MAX_SPIN = 6;
+  var zoom = 1, ZOOM_MIN = 0.55, ZOOM_MAX = 3.0;
+
+  /* --- the branch network for a selected topic ---
+     A topic's nodes are scattered all through the cloud, so they are almost
+     never neighbours: highlighting only the edges whose two ends share a topic
+     lights up essentially nothing. Instead, BFS out from one member over the
+     whole graph, then walk every other member back along its parent pointers.
+     The union of those walks is a tree through the mesh that physically links
+     every element of the category. Built once per selection, not per frame. */
+  var topicPathEdges = [], topicReveal = 0, TOPIC_REVEAL_DUR = 0.9;
+
+  function clearTopicPaths() {
+    for (var i = 0; i < edges.length; i++) edges[i].topicOrder = -1;
+    for (var j = 0; j < N; j++) nodes[j].onPath = false;
+    topicPathEdges.length = 0;
+    topicReveal = 0;
+  }
+
+  function buildTopicPaths(t) {
+    clearTopicPaths();
+    var members = [], i, j;
+    for (i = 0; i < N; i++) if (nodes[i].topic === t) members.push(i);
+    if (members.length < 2) return;
+
+    var root = members[0];
+    var dist = new Array(N), parent = new Array(N), pedge = new Array(N);
+    for (i = 0; i < N; i++) { dist[i] = -1; parent[i] = -1; pedge[i] = null; }
+    dist[root] = 0;
+    var q = [root], head = 0;
+    while (head < q.length) {
+      var n = q[head++];
+      for (j = 0; j < adj[n].length; j++) {
+        var e = adj[n][j], o = (e.a === n) ? e.b : e.a;
+        if (dist[o] >= 0) continue;
+        dist[o] = dist[n] + 1; parent[o] = n; pedge[o] = e; q.push(o);
+      }
+    }
+
+    var maxD = 1;
+    for (i = 0; i < members.length; i++) if (dist[members[i]] > maxD) maxD = dist[members[i]];
+    nodes[root].onPath = true;
+    for (i = 0; i < members.length; i++) {
+      var cur = members[i];
+      if (dist[cur] < 0) continue;
+      while (cur !== root && parent[cur] >= 0) {
+        var pe = pedge[cur];
+        if (pe.topicOrder < 0) {
+          pe.topicOrder = Math.max(dist[pe.a], dist[pe.b]) / maxD;
+          topicPathEdges.push(pe);
+        }
+        nodes[cur].onPath = true;
+        cur = parent[cur];
+      }
+    }
+
+    /* The reveal is advanced by step(). If the loop isn't running — reduced
+       motion, or a backgrounded tab — nothing would ever advance it and the
+       branches would stay invisible, so show them at once instead. */
+    if (REDUCE || !running) topicReveal = 1;
+  }
+
+  var topicOut = document.getElementById('net-topic');
+  function showTopic() {
+    if (!topicOut) return;
+    if (activeTopic < 0) { topicOut.textContent = ''; topicOut.hidden = true; return; }
+    var t = TOPICS[activeTopic];
+    topicOut.hidden = false;
+    topicOut.style.color = 'rgb(' + t.rgb[0] + ',' + t.rgb[1] + ',' + t.rgb[2] + ')';
+    topicOut.textContent = t.name + ' — empty space clears it';
+  }
+
+  canvas.addEventListener('pointerdown', function (ev) {
+    if (ev.button) return;                       /* left button / touch only */
+    dragging = true; travelled = 0;
+    lastX = ev.clientX; lastY = ev.clientY;
+    lastMoveT = ev.timeStamp;
+    vYaw = 0; vPitch = 0;
+    canvas.classList.add('dragging');
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+
+  /* Wheel zooms the net. preventDefault only while the zoom is actually moving,
+     so once it bottoms out the page scrolls normally instead of trapping the
+     reader on the front page. */
+  canvas.addEventListener('wheel', function (ev) {
+    var dir = ev.deltaY > 0 ? -1 : 1;            /* wheel up zooms in */
+    var next = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom * (dir > 0 ? 1.12 : 1 / 1.12)));
+    if (next === zoom) return;                   /* clamped: let the page have it */
+    ev.preventDefault();
+    zoom = next;
+    if (!running) repaint();
+  }, { passive: false });
+
+  canvas.addEventListener('pointermove', function (ev) {
+    if (dragging) {
+      var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+      lastX = ev.clientX; lastY = ev.clientY;
+      travelled += Math.abs(dx) + Math.abs(dy);
+      if (travelled > 4) hover = -1;             /* a drag, not a hover */
+
+      yaw += dx * YAW_PER_PX;
+      pitch = Math.max(-1.15, Math.min(1.15, pitch + dy * PITCH_PER_PX));
+
+      /* velocity in radians per second, for the glide after release */
+      var dtm = Math.min(0.1, Math.max(1 / 240, (ev.timeStamp - lastMoveT) / 1000));
+      lastMoveT = ev.timeStamp;
+      vYaw = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, (dx * YAW_PER_PX) / dtm));
+      vPitch = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, (dy * PITCH_PER_PX) / dtm));
+
+      if (!running) repaint();                   /* reduced-motion: still responds */
+      return;
+    }
+    if (ev.pointerType === 'touch') return;
+    var rect = canvas.getBoundingClientRect();
+    hover = pick(ev.clientX - rect.left, ev.clientY - rect.top);
+  }, { passive: true });
+
+  function endDrag(ev) {
+    if (!dragging) return;
+    dragging = false;
+    canvas.classList.remove('dragging');
+    if (ev && ev.pointerId !== undefined) {
+      try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+    }
+    /* barely moved: treat it as a click. On a node, light that node's topic;
+       on empty space, clear the selection. */
+    if (travelled < 5 && ev && ev.type === 'pointerup') {
+      var rect = canvas.getBoundingClientRect();
+      var hit = pick(ev.clientX - rect.left, ev.clientY - rect.top);
+      activeTopic = (hit >= 0 && nodes[hit].topic !== activeTopic) ? nodes[hit].topic : -1;
+      if (activeTopic >= 0) buildTopicPaths(activeTopic); else clearTopicPaths();
+      showTopic();
+      if (!running) repaint();
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', function (ev) {
+    if (!dragging) hover = -1;
+  }, { passive: true });
+
+  /* every node is pickable now, so the radius is tighter than it was when only
+     32 of them carried a label */
+  function pick(px, py) {
+    var best = -1, bestD = 15 * 15;
+    for (var i = 0; i < N; i++) {
+      var n = nodes[i];
+      var dx = n.sx - px, dy = n.sy - py, dd = dx * dx + dy * dy;
+      if (dd < bestD) { bestD = dd; best = i; }
+    }
+    return best;
+  }
+
+  var yaw = 0, pitch = -0.08;
+  var FOCAL = 2.9;
+  var AUTOSPIN = 0.075;
+
+  /* the net bursts out to full size on load */
+  var introT = 0, INTRO_DUR = 2.6;
+  var introScale = REDUCE ? 1 : 0;
+
+  function project() {
+    /* Centred, filling the upper band above the name. Whichever axis is tighter
+       sets the size, so it never clips on a narrow window or a short one. */
+    /* The name sits in the top-left corner, so the net can fill nearly the whole
+       hero. Whichever axis is tighter sets the size. */
+    /* On a phone the width is the binding constraint, so let the cloud run past
+       the side edges rather than shrink to fit. Clipped stragglers read better
+       than a small net floating in the middle. */
+    var narrow = W < 640;
+    var rad = (narrow ? W * 0.54 : Math.min(W * 0.44, H * 0.66)) * zoom * introScale;
+    var cx = W * 0.5;
+    var cy = H * 0.48;
+    /* The cloud is wider than it is tall. On a portrait phone that leaves big
+       gaps above and below, so stretch it vertically to fill the screen. */
+    var ystretch = narrow ? 1.50 : 1;
+    var cyw = Math.cos(yaw), syw = Math.sin(yaw);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    for (var i = 0; i < N; i++) {
+      var n = nodes[i];
+      var x1 = n.x * cyw - n.z * syw;
+      var z1 = n.x * syw + n.z * cyw;
+      var y1 = n.y * cp - z1 * sp;
+      var z2 = n.y * sp + z1 * cp;
+      var pers = FOCAL / (FOCAL + z2);
+      n.sx = cx + x1 * rad * pers;
+      n.sy = cy + y1 * rad * pers * ystretch;
+      n.pers = pers;
+    }
+  }
+
+  /* Reused every frame so the draw loop allocates nothing. */
+  var A_STEPS = 14, W_STEPS = 4;
+  var EBUCKETS = [], litEdges = [], EDGE_RGBA = [];
+  for (var eb = 0; eb < A_STEPS * W_STEPS; eb++) EBUCKETS.push([]);
+  for (var ea = 0; ea < A_STEPS; ea++) {
+    EDGE_RGBA.push('rgba(214,150,172,' + (ea * 0.95 / (A_STEPS - 1)).toFixed(3) + ')');
+  }
+
+  /* Trace one bowed filament into whichever path is currently open. */
+  function traceEdge(e) {
+    var A = nodes[e.a], B = nodes[e.b];
+    var ex = B.sx - A.sx, ey = B.sy - A.sy;
+    var elen = Math.sqrt(ex * ex + ey * ey);
+    ctx.moveTo(A.sx, A.sy);
+    if (elen > 1) {
+      var bow = e.bow * Math.min(elen * 0.20, 16);
+      ctx.quadraticCurveTo((A.sx + B.sx) / 2 - (ey / elen) * bow,
+                           (A.sy + B.sy) / 2 + (ex / elen) * bow,
+                           B.sx, B.sy);
+    } else {
+      ctx.lineTo(B.sx, B.sy);
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+
+    /* Filaments: faint and hairline, so the mesh reads as a web of threads and
+       the nodes stay the brightest thing on screen. Each one bows off the
+       straight line by a fixed amount, so it looks drawn rather than plotted. */
+    for (var bz = 0; bz < EBUCKETS.length; bz++) EBUCKETS[bz].length = 0;
+    litEdges.length = 0;
+
+    for (var i = 0; i < edges.length; i++) {
+      var e = edges[i];
+      var pers = (nodes[e.a].pers + nodes[e.b].pers) / 2;
+      var depth = Math.max(0, Math.min(1, (pers - 0.62) / 0.72));
+      var base = 0.15 + depth * 0.24;
+      if (pulseOn) base *= 0.4 + 0.6 * (visited[e.a] && visited[e.b] ? 1 : 0.22);
+      if (activeTopic >= 0) {
+        /* branch edges are drawn separately, in the topic colour, below */
+        if (e.topicOrder >= 0 && e.topicOrder <= topicReveal) continue;
+        base *= 0.09;
+      }
+      var lw = 0.5 + depth * 0.45;
+
+      if (e.lit > 0.01) {
+        litEdges.push(e);
+        e.drawA = Math.min(0.95, base + e.lit * 0.78);
+        e.drawW = lw + e.lit * 1.5;
+        continue;
+      }
+      if (base < 0.012) continue;                 /* below visibility; skip */
+      var aq = Math.round(Math.min(0.95, base) * (A_STEPS - 1) / 0.95);
+      var wq = Math.round((lw - 0.5) * (W_STEPS - 1) / 0.45);
+      EBUCKETS[aq * W_STEPS + wq].push(e);
+    }
+
+    /* Stroking 700+ filaments individually was the biggest per-frame cost.
+       Resting edges are bucketed by quantised alpha and width and stroked as
+       one path each; the few lit by a pulse still go on their own. */
+    for (var aq2 = 0; aq2 < A_STEPS; aq2++) {
+      for (var wq2 = 0; wq2 < W_STEPS; wq2++) {
+        var bucket = EBUCKETS[aq2 * W_STEPS + wq2];
+        if (!bucket.length) continue;
+        ctx.strokeStyle = EDGE_RGBA[aq2];
+        ctx.lineWidth = 0.5 + wq2 * 0.45 / (W_STEPS - 1);
+        ctx.beginPath();
+        for (var k2 = 0; k2 < bucket.length; k2++) traceEdge(bucket[k2]);
+        ctx.stroke();
+      }
+    }
+    for (var li = 0; li < litEdges.length; li++) {
+      ctx.strokeStyle = 'rgba(255,224,232,' + litEdges[li].drawA + ')';
+      ctx.lineWidth = litEdges[li].drawW;
+      ctx.beginPath();
+      traceEdge(litEdges[li]);
+      ctx.stroke();
+    }
+
+    /* The selected category's branch network: a soft wide underlay plus a crisp
+       core, both in the topic colour, revealed outward from the root. Two stroke
+       calls for the whole tree. */
+    if (activeTopic >= 0 && topicPathEdges.length) {
+      var tc = TOPICS[activeTopic].rgb, tcs = tc[0] + ',' + tc[1] + ',' + tc[2];
+      var shown = 0;
+      ctx.beginPath();
+      for (var pe2 = 0; pe2 < topicPathEdges.length; pe2++) {
+        if (topicPathEdges[pe2].topicOrder > topicReveal) continue;
+        traceEdge(topicPathEdges[pe2]); shown++;
+      }
+      if (shown) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = 'rgba(' + tcs + ',0.13)';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + tcs + ',0.62)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+
+    var zorder = [];
+    for (i = 0; i < N; i++) zorder.push(i);
+    zorder.sort(function (a, b) { return nodes[a].pers - nodes[b].pers; });
+
+    /* Additive blending, so overlapping halos accumulate into a bloom through
+       the dense middle instead of flatly painting over each other. Colour comes
+       from the node's topic. */
+    ctx.globalCompositeOperation = 'lighter';
+    for (var o = 0; o < zorder.length; o++) {
+      var n = nodes[zorder[o]];
+      var d2 = Math.max(0, Math.min(1, (n.pers - 0.62) / 0.72));
+      var alpha = (0.34 + d2 * 0.56) * n.dim;
+      var rr = n.w * (0.62 + d2 * 1.25) + n.glow * 2.4;
+
+      if (activeTopic >= 0) {
+        if (n.topic === activeTopic) { alpha = Math.min(1, alpha * 1.6); rr *= 1.6; }
+        else if (n.onPath) { alpha *= 0.30; }    /* junctions along the branches */
+        else { alpha *= 0.07; }
+      }
+
+      var t = TOPICS[n.topic].rgb, col = t[0] + ',' + t[1] + ',' + t[2];
+      /* Halos are wide translucent fills and the most fill-rate-hungry thing
+         here, so the dimmest dots skip theirs. Gate on brightness only: an
+         absolute radius test also stripped the glow off the smaller phone net,
+         where every node is scaled down. */
+      if (alpha > 0.26) {
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, rr * 3.2, 0, 6.2832);
+        ctx.fillStyle = 'rgba(' + col + ',' + (alpha * 0.12) + ')';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(n.sx, n.sy, Math.max(0.45, rr), 0, 6.2832);
+      ctx.fillStyle = 'rgba(' + col + ',' + Math.min(1, alpha * 0.95 + n.glow * 0.7) + ')';
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    if (hover >= 0) {
+      var h = nodes[hover];
+      var tp = TOPICS[h.topic], tcol = 'rgb(' + tp.rgb[0] + ',' + tp.rgb[1] + ',' + tp.rgb[2] + ')';
+      var f1 = '500 12.5px "IBM Plex Mono", ui-monospace, monospace';
+      var f2 = '400 10.5px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.font = f1; var w1 = ctx.measureText(h.label).width;
+      ctx.font = f2; var w2 = ctx.measureText(tp.name).width;
+      var tw = Math.max(w1, w2), bw = tw + 18, bh = 40;
+      var bx = h.sx + 15, by = h.sy - 12;
+      if (bx + bw > W) bx = h.sx - bw - 15;
+      if (by + bh > H) by = H - bh - 2;
+      if (by < 0) by = 2;
+
+      ctx.beginPath();
+      ctx.arc(h.sx, h.sy, 4.5, 0, 6.2832);
+      ctx.fillStyle = tcol;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(h.sx, h.sy); ctx.lineTo(bx < h.sx ? bx + bw : bx, by + bh / 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(10,10,14,.94)';
+      ctx.strokeStyle = tcol;
+      if (ctx.roundRect) {
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 3); ctx.fill();
+        ctx.globalAlpha = 0.55; ctx.stroke(); ctx.globalAlpha = 1;
+      } else {
+        ctx.fillRect(bx, by, bw, bh);
+      }
+      ctx.font = f1; ctx.fillStyle = '#f6f2f7';
+      ctx.fillText(h.label, bx + 9, by + 17);
+      ctx.font = f2; ctx.fillStyle = tcol;
+      ctx.fillText(tp.name, bx + 9, by + 31);
+    }
+  }
+
+  var last = 0, raf = 0, running = false;
+
+  function step(t) {
+    if (!last) last = t;
+    var dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+
+    /* the opening burst: overshoot slightly, then settle */
+    if (introScale < 1) {
+      introT += dt;
+      var ip = Math.min(1, introT / INTRO_DUR), iu = ip - 1;
+      introScale = ip >= 1 ? 1 : 1 + 2.0 * iu * iu * iu + 1.0 * iu * iu;
+      yaw += (1 - ip) * 0.9 * dt;                /* a little whirl on the way out */
+    }
+
+    /* While the pointer is down the drag handler owns the angles. Otherwise the
+       net drifts on its own, plus whatever spin the last flick left behind. */
+    if (!dragging) {
+      yaw += (AUTOSPIN + vYaw) * dt;
+      pitch = Math.max(-1.15, Math.min(1.15, pitch + vPitch * dt));
+      var decay = Math.pow(0.06, dt);            /* glide, then settle */
+      vYaw *= decay;
+      vPitch *= decay;
+      if (Math.abs(vYaw) < 0.002) vYaw = 0;
+      if (Math.abs(vPitch) < 0.002) vPitch = 0;
+    }
+
+    var i, q;
+    if (activeTopic >= 0) {
+      /* A category is selected. The wandering pulse is off; the category's own
+         branch network lights instead, growing outward from the root. */
+      if (pulseOn) {
+        pulseOn = false;
+        for (q = 0; q < front.length; q++) front[q].e.onFront = false;
+        front.length = 0;
+      }
+      topicReveal = Math.min(1, topicReveal + dt / TOPIC_REVEAL_DUR);
+      for (i = 0; i < edges.length; i++) edges[i].lit = Math.max(0, edges[i].lit - dt * 1.8);
+      for (i = 0; i < N; i++) {
+        nodes[i].glow = Math.max(0, nodes[i].glow - dt * 1.2);
+        nodes[i].dim += (1 - nodes[i].dim) * Math.min(1, dt * 3);
+      }
+    } else {
+      if (!pulseOn) {
+        nextPulse -= dt;
+        if (nextPulse <= 0) fireFrom(Math.floor(Math.random() * N));
+      } else {
+        pulseAge += dt;
+        /* the mesh is about 20 hops across at 2.6 hops/s, so a full sweep needs
+           roughly 8s; give it a little more before releasing the dim */
+        if (pulseAge > 9 || !front.length) {
+          pulseOn = false;
+          nextPulse = 1.8 + Math.random() * 2.4;
+        }
+      }
+
+      for (q = front.length - 1; q >= 0; q--) {
+        var f = front[q];
+        f.e.lit = Math.min(1, f.e.lit + dt * 2.6);
+        if (f.e.lit >= 1) {
+          f.e.onFront = false;
+          if (!visited[f.to]) { visited[f.to] = 1; nodes[f.to].glow = 1; expand(f.to); }
+          front.splice(q, 1);
+        }
+      }
+
+      for (i = 0; i < edges.length; i++) {
+        if (!edges[i].onFront) edges[i].lit = Math.max(0, edges[i].lit - dt * 0.9);
+      }
+      for (i = 0; i < N; i++) {
+        nodes[i].glow = Math.max(0, nodes[i].glow - dt * 0.8);
+        var want = (pulseOn && !visited[i]) ? 0.35 : 1;
+        nodes[i].dim += (want - nodes[i].dim) * Math.min(1, dt * 2.5);
+      }
+    }
+
+    project();
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (running || REDUCE) return;
+    running = true; last = 0;
+    raf = requestAnimationFrame(step);
+  }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  function repaint() { project(); draw(); }
+  function renderStatic() { yaw = 0.6; pitch = -0.1; repaint(); }
+
+  function onBoxChange() {
+    var rect = top.getBoundingClientRect();
+    if (Math.round(rect.width) === W && Math.round(rect.height) === H) return;
+    resize();
+    repaint();                       /* resizing a canvas clears it */
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(onBoxChange).observe(top);
+  window.addEventListener('resize', onBoxChange, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onBoxChange);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+    }, { threshold: 0.02 }).observe(top);
+  } else {
+    start();
+  }
+
+  renderStatic();
+  if (!REDUCE) start();
+})();
+</script>
+
+</body>
+</html>
